@@ -1,0 +1,32 @@
+{
+  "name": "vacantra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vacantra - Where Opportunity Meets Ambition. Job listing platform with AI resume checker and admin CMS (Next.js + MongoDB).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node scripts/seed.mjs all",
+    "seed:pages": "node scripts/seed-pages.mjs",
+    "seed:pages:force": "node scripts/seed-pages.mjs --force",
+    "seed:rebrand": "node scripts/seed.mjs rebrand",
+    "seed:articles": "node scripts/seed.mjs articles",
+    "seed:stories": "node scripts/seed.mjs stories",
+    "seed:clear-demo": "node scripts/seed.mjs clear-demo"
+  },
+  "dependencies": {
+    "jose": "^5.9.6",
+    "lucide-react": "^0.468.0",
+    "mammoth": "^1.8.0",
+    "mongoose": "^8.8.0",
+    "next": "14.2.35",
+    "nodemailer": "^6.9.16",
+    "pdf-parse": "1.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
