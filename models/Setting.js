@@ -13,6 +13,7 @@ const SettingSchema = new mongoose.Schema(
     officeHours: S('Mon to Sat, 10:00 AM to 6:00 PM IST'),
 
     // Ads: master switch + two reserved placements (inline, sidebar), each assigned to a provider.
+    showVisitorCount: { type: Boolean, default: false },
     adsVisible: { type: Boolean, default: true },
     showPlaceholders: { type: Boolean, default: true },
     inlineProvider: S('adsense'), // adsense | adsterra | off

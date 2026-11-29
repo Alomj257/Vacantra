@@ -5,6 +5,8 @@
 //         npm run seed:clear-demo -> remove demo jobs before launch
 import mongoose from 'mongoose';
 import { readFileSync, existsSync } from 'node:fs';
+import { articlesA } from './articles-more-a.mjs';
+import { articlesB } from './articles-more-b.mjs';
 
 // Load .env.local / .env without needing Node's --env-file flag (works on Node 18+).
 for (const f of ['.env.local', '.env']) {
@@ -53,6 +55,9 @@ const posts = [
   { title: 'A Beginner-Friendly Guide to Searching for Your First Job', category: 'Job Search', excerpt: 'No experience? No problem. A step-by-step plan to find, apply for and land your first job or internship.', content: `Starting a career can feel overwhelming, but a simple routine makes the search manageable.\n\n## Step 1: Decide what you are aiming for\nMake a short list of two or three roles that fit your degree, skills and interests. Read several job descriptions and note the skills that appear most often.\n\n## Step 2: Build a one-page resume\nFreshers can highlight projects, internships, certifications, college activities and skills. Keep it to one page, use a clean layout, and describe results rather than only tasks.\n\n## Step 3: Learn the missing skills\nUse free courses, documentation and small projects to fill gaps. A small portfolio, GitHub profile or set of work samples can matter more than a long list of subjects.\n\n## Step 4: Search in the right places\nUse job boards like Vacantra, company career pages, college placement cells and professional networks. Turn on job alerts and check deadlines so you apply early.\n\n## Step 5: Apply with focus\nQuality beats quantity. Tailor your resume and a short cover note to each role, and keep a spreadsheet of where and when you applied.\n\n## Step 6: Network politely\nMessage alumni and professionals for advice, not favours. Ask specific questions and thank them for their time.\n\n## Step 7: Prepare for interviews\nPractise common questions, research the company and prepare two or three questions of your own.\n\n## Be patient and consistent\nMost people apply to many roles before receiving an offer. Treat each rejection as feedback, improve one thing at a time and keep going.` },
   { title: 'Five Ways to Make Your LinkedIn Profile Work for Your Job Search', category: 'Career Growth', excerpt: 'Recruiters search LinkedIn every day. Small changes to your headline, summary and skills can bring more of the right opportunities to you.', content: `A complete LinkedIn profile works for you around the clock. These five changes make the biggest difference.\n\n## 1. Write a headline that says what you do\nInstead of only your job title, add your focus and key skills, for example "Data Analyst | SQL, Power BI, Python | Turning retail data into decisions".\n\n## 2. Add a clear summary\nIn three or four short paragraphs, explain who you help, what you are good at and what you are looking for. End with an invitation to connect.\n\n## 3. Show results in your experience section\nUse the same achievement-focused bullets as your resume. Numbers and outcomes catch attention.\n\n## 4. List relevant skills and get endorsements\nRecruiters filter by skills. Add the top skills for your target roles and ask colleagues or classmates to endorse them.\n\n## 5. Be active\nComment thoughtfully, share what you are learning and follow companies you like. Profiles that show activity are easier to trust.\n\nFinally, add a professional photo, customise your profile URL and turn on the "Open to work" setting for recruiters only if you want a discreet search.` },
 ];
+// Ten additional long-form articles (about 850 to 1,000 words each).
+posts.push(...articlesA, ...articlesB);
+
 
 async function main() {
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });

@@ -8,7 +8,7 @@ import { CATEGORIES } from '@/lib/constants';
 const XIcon = (p) => <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" {...p}><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>;
 const SOCIAL = [['linkedin', 'LinkedIn', Linkedin], ['twitter', 'X', XIcon], ['facebook', 'Facebook', Facebook], ['instagram', 'Instagram', Instagram], ['youtube', 'YouTube', Youtube], ['telegram', 'Telegram', Send]];
 
-export default function Footer({ settings: s }) {
+export default function Footer({ settings: s, visitors = 0 }) {
   const year = new Date().getFullYear();
   const wa = s.contactPhone ? `https://wa.me/${s.contactPhone.replace(/\D/g, '')}` : '';
   return (
@@ -49,7 +49,7 @@ export default function Footer({ settings: s }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {year} {s.siteName}. All rights reserved. We list third-party jobs and never charge job seekers.</span>
+          <span>© {year} {s.siteName}. All rights reserved. We list third-party jobs and never charge job seekers.{visitors > 0 ? <span className="footer-visits"><Icon name="eye" size={13} />{visitors.toLocaleString('en-IN')} visitors</span> : null}</span>
           <nav aria-label="Legal">
             <Link href="/about-us">About</Link>
             <Link href="/privacy-policy">Privacy</Link>

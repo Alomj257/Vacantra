@@ -71,11 +71,11 @@ export default function JobForm({ id, fromId }) {
     const name = u.split('/').pop();
     if (!window.confirm('Delete this image file from the server?')) return;
     try {
-      let res = await fetch(`/api/admin/upload?name=${encodeURIComponent(name)}`, { method: 'DELETE' });
+      let res = await fetch(`/api/admin/upload?url=${encodeURIComponent(u)}`, { method: 'DELETE' });
       let d = await res.json().catch(() => ({}));
       if (res.status === 409) {
         if (!window.confirm(`${d.used} job(s) use this image. Delete it anyway? Those jobs will show initials instead.`)) return;
-        res = await fetch(`/api/admin/upload?name=${encodeURIComponent(name)}&force=1`, { method: 'DELETE' });
+        res = await fetch(`/api/admin/upload?url=${encodeURIComponent(u)}&force=1`, { method: 'DELETE' });
         d = await res.json().catch(() => ({}));
       }
       if (!res.ok) throw new Error(d.error || 'Could not delete the image.');
@@ -159,7 +159,7 @@ export default function JobForm({ id, fromId }) {
                 <input value={f.companyLogo} onChange={(e) => set('companyLogo')(e.target.value)} placeholder="…or paste an image URL" />
               </div>
             </div>
-            <div className="hint">PNG, JPG, WEBP or GIF, max 2 MB. Square images work best. Files are saved in the project’s <b>uploads</b> folder.</div>
+            <div className="hint">PNG, JPG, WEBP or GIF, max 2 MB. Square images work best.</div>
             {recent.length ? (
               <div className="logo-pick-wrap">
                 <button type="button" className="lib-toggle" onClick={() => setShowLib((v) => !v)} aria-expanded={showLib}>

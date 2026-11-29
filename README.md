@@ -45,3 +45,15 @@ Only two reserved placements exist (in-content and sidebar). In Admin → Settin
 - Rate limiting is in-memory (per instance); use Redis/Upstash if you scale to multiple servers.
 - Resume files are processed in memory and not stored.
 - Company logos use image URLs (no upload storage included).
+
+## Image storage (Cloudinary)
+Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` in `.env.local` (local) or your host's environment settings (production). Logos and photos then upload to Cloudinary (folder `vacantra`). Without them, images are saved in `./uploads`. Never commit these values to Git.
+
+## Seeding content
+- `npm run seed` : demo jobs, 15 articles (5 starters + 10 long-form), sample success stories, rebrand step
+- `npm run seed:articles` : articles only
+- `npm run seed:pages` : About, Privacy, Terms, Disclaimer, Cookie Policy, Advertise With Us, Editorial Policy and How We Check Jobs (existing pages are kept)
+- `npm run seed:pages:force` : overwrite those pages with the latest built-in text
+
+## Visitor statistics
+The site counts unique visitors anonymously (no cookies, no IP stored) and shows totals, the WhatsApp share and traffic sources on the admin dashboard. Share buttons add `utm_source` tags so WhatsApp visits are recognised.

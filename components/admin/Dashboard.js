@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import { formatDate } from '@/lib/utils';
 
 const day = (d) => d.toISOString().slice(0, 10);
+const SRC = { whatsapp: 'WhatsApp', search: 'Search engines', direct: 'Direct / unknown', facebook: 'Facebook', instagram: 'Instagram', telegram: 'Telegram', x: 'X (Twitter)', linkedin: 'LinkedIn', youtube: 'YouTube', other: 'Other sites' };
 
 function Skeleton() {
   return <div className="dx"><div className="dx-hero sk" /><div className="dx-stats">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="dx-stat sk" />)}</div><div className="dx-cols"><div className="dx-card sk" style={{ height: 260 }} /><div className="dx-card sk" style={{ height: 260 }} /></div></div>;
@@ -60,6 +61,43 @@ export default function Dashboard() {
           return <Card key={l} href={href || undefined} className={`dx-stat ${tone}`}><span className="ic"><Icon name={ic} size={20} /></span><div><small>{l}</small><b>{Number(v || 0).toLocaleString('en-IN')}</b></div></Card>;
         })}
       </div>
+
+      {s.visitors ? (
+        <section className="dx-card dx-vis">
+          <header><h3>Website visitors</h3><span>Unique visitors, anonymous. One person counts once per day.</span></header>
+          <div className="dx-vis-top four">
+            {[['Today', s.visitors.today], ['Last 7 days', s.visitors.d7], ['Last 30 days', s.visitors.d30], ['All time', s.visitors.total]].map(([l, n]) => (
+              <div key={l} className="vtile"><small>{l}</small><b>{Number(n || 0).toLocaleString('en-IN')}</b></div>
+            ))}
+          </div>
+          <div className="dx-vis-body">
+            <div>
+              <div className="dx-vis-sub">Last 14 days</div>
+              <div className="dx-bars vis" role="img" aria-label="Unique visitors per day, last 14 days">
+                {(() => { const mx = Math.max(1, ...s.visitors.daily.map((d) => d.n)); return s.visitors.daily.map((d) => (
+                  <div key={d.day} className="dx-bar" title={`${d.n} visitors on ${d.day}`}>
+                    <i style={{ height: `${Math.max(d.n ? 10 : 4, (d.n / mx) * 100)}%` }} className={d.n ? 'on' : ''} />
+                    <small>{d.day.slice(8)}</small>
+                  </div>
+                )); })()}
+              </div>
+            </div>
+            <div>
+              <div className="dx-vis-sub">Where visitors come from (30 days)</div>
+              {s.visitors.sources.length ? (
+                <ul className="dx-src">
+                  {s.visitors.sources.map((r) => (
+                    <li key={r._id}>
+                      <span>{SRC[r._id] || r._id}</span><em>{r.n}</em>
+                      <div className="bar"><i style={{ width: `${Math.max(4, (r.n / s.visitors.sources[0].n) * 100)}%` }} /></div>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p className="muted" style={{ margin: 0 }}>Visits will appear here once people start browsing the site.</p>}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <div className="dx-attn">
         <Link href="/admin/submissions" className={`dx-a${s.pending ? ' on' : ''}`}><Icon name="send" size={16} /><span>Job requests</span><b>{s.pending || 0}</b></Link>

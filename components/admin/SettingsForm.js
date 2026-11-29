@@ -40,6 +40,13 @@ export default function SettingsForm() {
         <Text label="Google Analytics ID" value={f.gaId} onChange={set('gaId')} placeholder="G-XXXXXXXXXX" />
       </div></div>
 
+      <div className="form-card"><h3><Icon name="eye" size={16} />Visitor count</h3>
+        <div className="form-grid">
+          <Check label="Show the total unique visitor count in the website footer" checked={f.showVisitorCount} onChange={set('showVisitorCount')} full />
+        </div>
+        <div className="hint">Visitors are counted anonymously, once per person per day. The admin dashboard always shows the full statistics.</div>
+      </div>
+
       <div className="form-card"><h3><Icon name="megaphone" size={16} />Ads: show / hide</h3>
         <div className="notice" style={{ marginBottom: 12 }}>The site has only <b>two reserved ad placements</b>: <b>In-content</b> (inside job lists and above the footer of articles) and <b>Sidebar</b>. Assign each to AdSense, Adsterra or Off.</div>
         <div className="form-grid">
