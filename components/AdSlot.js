@@ -27,14 +27,12 @@ export default async function AdSlot({ position = 'inline' }) {
     if (!s.showPlaceholders) return null;
     return (
       <aside className={`ad ad-${position}`} aria-label="Advertisement placeholder">
-        <span className="ad-label">Advertisement</span>
         <div className="ad-ph"><b>{provider === 'adsense' ? 'Google AdSense' : 'Adsterra'}</b>reserved · {position === 'inline' ? 'in-content banner' : 'sidebar 300×250'}</div>
       </aside>
     );
   }
   return (
     <aside className={`ad ad-${position}`} aria-label="Advertisement">
-      <span className="ad-label">Advertisement</span>
       {live}
     </aside>
   );

@@ -1,0 +1,12 @@
+# Vacantra
+
+> Free job discovery platform for India: reviewed job listings with deadlines and original apply links, a free ATS resume checker, and practical career advice. Vacantra never charges job seekers.
+
+## Main pages
+- [Latest jobs](https://vacantra.in/jobs): search by category, job type, work mode and experience
+- [Free Resume Checker](https://vacantra.in/resume-checker): upload a resume and get an ATS score, missing keywords and fixes
+- [Career Advice](https://vacantra.in/blog): guides on resumes, interviews, salary talks, job search and job scams
+- [How We Check Jobs](https://vacantra.in/how-we-check-jobs): how listings are reviewed and how to spot fake offers
+- [About Vacantra](https://vacantra.in/about-us)
+- [Editorial Policy](https://vacantra.in/editorial-policy)
+- [Contact](https://vacantra.in/contact)
